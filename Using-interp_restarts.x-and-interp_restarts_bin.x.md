@@ -8,7 +8,9 @@ Both of these can regrid both horizontally as well as to a different number of a
 # Using interp_restarts.x
 The programs uses a combination of assumed file names and command line options. The program assumes the following files are in the directory you are executing this from or linked there:
 - fvcore_internal_restart
-- moist_internal_resttart
+- moist_internal_restart
+
+
 Here are the command line options:
 * -im integer output cubed-sphere size where this is the number of cells along the face
 * -lm integer output number of vertical levels
