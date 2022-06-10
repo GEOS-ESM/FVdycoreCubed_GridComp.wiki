@@ -31,4 +31,4 @@ Here are the command line options:
 
 
 # Using interp_restarts_bin.x
-The instructions for this are the same as above. **The only difference is that all the input restarts must be binary and must only contain 3D variables on the center horizontal location, no variables on pressure edges and 2D variables!**
+The instructions for this are the same as above. **The only difference is that all the input restarts must be binary and other than the fvcore_internal_rst must only contain 3D variables on the center horizontal location, no variables on pressure edges and 2D variables!**
