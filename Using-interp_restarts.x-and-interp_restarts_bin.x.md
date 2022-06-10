@@ -22,7 +22,7 @@ Here are the command line options:
 * -im integer output cubed-sphere size where this is the number of cells along the face
 * -lm integer output number of vertical levels
 * -do_hydro integer, if 0, make_nh = .true. else if 1 make_nh = .false. 
-* -input_files space separated list of extra restarts beyond moist and fvcore
+* -input_files space separated list of extra restarts beyond moist and fvcore in netcdf format
 * -output_files space separated list the names of the output files for each extra restart specified on the input file list
 * -nreader number of readers MPI processes to use, this code uses the same IO layer as MAPL to read the restarts, defaults to 1
 * -nwriters number of writer MPI processes to use, defaults to 1
