@@ -18,7 +18,7 @@ The programs uses a combination of assumed file names and command line options. 
 
 Both the input and output binary topography files have units of meters and the binary data follows the stacked convention where the 6 faces were flattened to a single im x (6 x im) array that was written to file.
 
-Here are the command line options:
+Here are the command line options, note that only -im and -lm are required, the others have defaults:
 * -im integer output cubed-sphere size where this is the number of cells along the face
 * -lm integer output number of vertical levels
 * -do_hydro integer, if 0, make_nh = .true. else if 1 make_nh = .false. 
