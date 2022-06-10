@@ -3,7 +3,9 @@ The FV3 GridComp repository contains two executables that are used to regrid GEO
 
 These are specialized tools that's sole purpose is to regrid GEOS restarts. They are not meant to be a general purpose tool nor should any attempt be made to use them as such. They must must be used with a minimum set of restarts, namely an fvcore_interanal_rst and a moist_internal_rst which are treated specially. In addition because the binary restarts have no metadata there are additional restrictions, for example, any additional restarts supplied must only contain 3D variables and they must all be on center locations.
 
-Both of these can regrid both horizontally as well as to a different number of atmospheric levels where these are defined by m_set_eta in GMAO_Shared. In addition they require the topography of the input and output grids. This is necessary as even if the number of levels does not change, they are still vertically remapped to take into account topography changes.
+The horizontal regridding is now done with ESMF regridding and a bilinear interpolation scheme.
+
+Both of these can regrid both horizontally as well as to a different number of atmospheric levels where these are defined by m_set_eta in GMAO_Shared. In addition they require the topography of the input and output grids. This is necessary as even if the number of levels does not change, they are still vertically remapped to take into account topography changes. 3D variables that are on the pressure level centers are remapped as in the fv3 with the mappm routines. Note that interpolation of variables on edge pressures is handled specially outside of this and really should not be done at all. The only reason this was even allowed is because of the agcm_import which as pressure tendencies. The regridding done for the pressure_tendanices really only makes sense for that particular variable and really should not be done for anything else.
 
 Finally the code can apply an optional dry mass correction
 
