@@ -31,12 +31,4 @@ Here are the command line options:
 
 
 # Using interp_restarts_bin.x
-The programs uses a combination of assumed file names and command line options. The program assumes the following files are in the directory you are executing this from or linked there:
-- fvcore_internal_restart fvcore internal restart file in binary format
-- moist_internal_restart moist internal restart file in binary format
-- topo_dynave.data binary file containing the topography for the output resolution
-- topo_DYN_ave_imxim.data binary file containing the topography for the input resolution where im is the input cubed-sphere resolution
-
-Both the input and output binary topography files have units of meters and the binary data follows the stacked convention where the 6 faces were flattened to a single im x (6 x im) array that was written to file.
-
-This program uses the same command line options as interp_restarts.x BUT all extra restarts supplied must be binary and must only contain 3D variables on the center horizontal location, no variables on pressure edges and 2D variables!
+The instructions for this are the same as above. **The only difference is that all the input restarts must be binary and must only contain 3D variables on the center horizontal location, no variables on pressure edges and 2D variables!**
