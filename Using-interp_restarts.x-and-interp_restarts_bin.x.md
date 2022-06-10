@@ -19,4 +19,8 @@ Here are the command line options:
 * -lm integer output number of vertical levels
 * -do_hydro integer, if 0, make_nh = .true. else if 1 make_nh = .false. 
 * -input_files space separated list of extra restarts beyond moist and fvcore
-* -input_files 
+* -output_files space separated list the names of the output files for each extra restart specified on the input file list
+* -nreader number of readers MPI processes to use, this code uses the same IO layer as MAPL to read the restarts, defaults to 1
+* -nwriters number of writer MPI processes to use, defaults to 1
+* -scalers if "T", this applies the dry mass scaling else if "F" does not do this
+* -stretched_grid 3 real numbers, if the out is a stretched grid, supply the stretch parameters as target_lon target_lat stretch_factor
