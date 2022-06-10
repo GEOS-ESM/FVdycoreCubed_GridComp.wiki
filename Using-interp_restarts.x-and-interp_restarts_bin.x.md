@@ -7,13 +7,16 @@ Both of these can regrid both horizontally as well as to a different number of a
 
 # Using interp_restarts.x
 The programs uses a combination of assumed file names and command line options. The program assumes the following files are in the directory you are executing this from or linked there:
-- fvcore_internal_restart
-- moist_internal_restart
+- fvcore_internal_restart fvcore internal restart file
+- moist_internal_restart moist internal restart file
+- topo_dynave.data binary file containing the topography for the output resolution
+- topo_DYN_ave_imxim.data binary file containing the topography for the input resolution where im is the input cubed-sphere resolution
 
+Both the input and output binary topography files have units of meters and the binary data follows the stacked convention where the 6 faces were flattened to a single im x (6 x im) array that was written to file.
 
 Here are the command line options:
 * -im integer output cubed-sphere size where this is the number of cells along the face
 * -lm integer output number of vertical levels
 * -do_hydro integer, if 0, make_nh = .true. else if 1 make_nh = .false. 
-* -input_files space separated list of extra restarts beyond fvcore and moist
-* -input_files
+* -input_files space separated list of extra restarts beyond moist and fvcore
+* -input_files 
