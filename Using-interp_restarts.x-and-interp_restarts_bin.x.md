@@ -5,6 +5,8 @@ These are specialized tools that's sole purpose is to regrid GEOS restarts. They
 
 Both of these can regrid both horizontally as well as to a different number of atmospheric levels where these are defined by m_set_eta in GMAO_Shared. In addition they require the topography of the input and output grids. This is necessary as even if the number of levels does not change, they are still vertically remapped to take into account topography changes.
 
+Finally the code can apply an optional dry mass correction
+
 # Using interp_restarts.x
 The programs uses a combination of assumed file names and command line options. The program assumes the following files are in the directory you are executing this from or linked there:
 - fvcore_internal_restart fvcore internal restart file
