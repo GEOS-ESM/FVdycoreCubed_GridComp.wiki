@@ -9,8 +9,8 @@ Finally the code can apply an optional dry mass correction
 
 # Using interp_restarts.x
 The programs uses a combination of assumed file names and command line options. The program assumes the following files are in the directory you are executing this from or linked there:
-- fvcore_internal_restart fvcore internal restart file
-- moist_internal_restart moist internal restart file
+- fvcore_internal_restart fvcore internal restart file in netcdf format
+- moist_internal_restart moist internal restart file in netcdf format
 - topo_dynave.data binary file containing the topography for the output resolution
 - topo_DYN_ave_imxim.data binary file containing the topography for the input resolution where im is the input cubed-sphere resolution
 
@@ -26,3 +26,15 @@ Here are the command line options:
 * -nwriters number of writer MPI processes to use, defaults to 1
 * -scalers if "T", this applies the dry mass scaling else if "F" does not do this
 * -stretched_grid 3 real numbers, if the out is a stretched grid, supply the stretch parameters as target_lon target_lat stretch_factor
+
+
+# Using interp_restarts_bin.x
+The programs uses a combination of assumed file names and command line options. The program assumes the following files are in the directory you are executing this from or linked there:
+- fvcore_internal_restart fvcore internal restart file in binary format
+- moist_internal_restart moist internal restart file in binary format
+- topo_dynave.data binary file containing the topography for the output resolution
+- topo_DYN_ave_imxim.data binary file containing the topography for the input resolution where im is the input cubed-sphere resolution
+
+Both the input and output binary topography files have units of meters and the binary data follows the stacked convention where the 6 faces were flattened to a single im x (6 x im) array that was written to file.
+
+This program uses the same command line options as interp_restarts.x BUT all extra restarts supplied must be binary and must only contain 3D variables on the center horizontal location, no variables on pressure edges!
